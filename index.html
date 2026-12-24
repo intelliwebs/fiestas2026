@@ -302,7 +302,31 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* En teléfonos, comenzar arriba evita que el centrado vertical corte la cabecera. */
+    @media (max-width: 640px) {
+      html, body { min-height: 100%; height: auto; }
+      body {
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        padding-top: max(12px, env(safe-area-inset-top)) !important;
+        padding-right: max(8px, env(safe-area-inset-right)) !important;
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        padding-left: max(8px, env(safe-area-inset-left)) !important;
+      }
+      #station-root { width: 100%; min-width: 0; margin-top: 0; }
+      #station-root > header { align-items: flex-start; }
+      #station-root > header > div { min-width: 0; flex-wrap: wrap; }
+      #station-root nav { width: 100%; }
+      #station-root nav button { min-width: 0; }
+      #tape-content { display: none; }
+      #station-tape-col.tape-visible #tape-content { display: flex; }
+      #btn-toggle-tape { display: inline-flex; }
+    }
+    #btn-toggle-tape { display: none; }
+
     @media print {
+      #tape-content { display: flex !important; }
+      #btn-toggle-tape { display: none !important; }
       body {
         background: #ffffff !important;
         color: #000000 !important;
@@ -790,6 +814,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-1">
+            <button type="button" id="btn-toggle-tape" aria-expanded="false" onclick="toggleTapeVisibility()"
+              class="px-2 py-1 rounded bg-emerald-700 hover:bg-emerald-600 text-[10px] font-mono-tech font-bold text-white cursor-pointer">
+              MOSTRAR ROLLO
+            </button>
             <button type="button" onclick="printTape()"
               class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-[10px] font-mono-tech font-bold text-white cursor-pointer">
               IMPRIMIR/PDF
@@ -813,7 +841,7 @@
           </div>
         </div>
 
-        <div class="flex-1 flex flex-col min-h-[260px] max-h-[460px] print-only-tape">
+        <div id="tape-content" class="flex-1 flex flex-col min-h-[260px] max-h-[460px] print-only-tape">
           <div id="tape-roll"
             class="thermal-paper flex-1 rounded-t-md p-3 font-mono-tech text-[11px] leading-relaxed overflow-y-auto lcd-scroll border-x border-t border-amber-200/60 shadow-inner">
             <div class="text-center border-b border-dashed border-slate-400 pb-2 mb-2 text-[10px] text-slate-600">
@@ -1592,6 +1620,15 @@
         btn.textContent = appState.amberTheme ? "LCD: ÁMBAR CLÍNICO" : "LCD: VERDE FÓSFORO";
       }
       showToast(appState.amberTheme ? "Visor LCD en Ámbar Clínico" : "Visor LCD en Verde Fósforo");
+    }
+
+    function toggleTapeVisibility() {
+      const panel = document.getElementById("station-tape-col");
+      const button = document.getElementById("btn-toggle-tape");
+      if (!panel || !button) return;
+      const visible = panel.classList.toggle("tape-visible");
+      button.textContent = visible ? "OCULTAR ROLLO" : "MOSTRAR ROLLO";
+      button.setAttribute("aria-expanded", visible ? "true" : "false");
     }
 
     function setTapeViewMode(viewMode) {
