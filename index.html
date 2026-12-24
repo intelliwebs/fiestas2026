@@ -25,7 +25,7 @@
   <meta name="twitter:title" content="Felices Fiestas 2026-2027">
   <meta name="twitter:description" content="Son los deseos de Carlos Molina y Familia.">
   <meta name="twitter:image" content="https://i.postimg.cc/W3Mn21Dj/Bola-navidena-con-Nacimiento-iluminado-CHICA.png">
-  
+
   <style>
     * {
       box-sizing: border-box;
@@ -43,94 +43,6 @@
       color: #c5a880;
       font-family: system-ui, -apple-system, sans-serif;
       cursor: pointer;
-    }
-
-    /* Pantalla inicial de selección */
-    #overlay {
-      position: absolute;
-      z-index: 20;
-      text-align: center;
-      padding: clamp(18px, 4vw, 28px);
-      background: rgba(22, 22, 22, 0.94);
-      backdrop-filter: blur(8px);
-      border-radius: 18px;
-      border: 1px solid #c5a880;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
-      width: min(92vw, 380px);
-    }
-
-    .center-img {
-      width: clamp(95px, 28vw, 130px);
-      height: auto;
-      margin-bottom: 12px;
-      filter: drop-shadow(0 0 12px rgba(197, 168, 128, 0.45));
-    }
-
-    label, .btn {
-      display: inline-block;
-      background-color: #161616;
-      padding: clamp(11px, 3vw, 14px) 16px;
-      border-radius: 10px;
-      color: #c5a880;
-      border: 1px solid #c5a880;
-      width: 100%;
-      margin-bottom: 10px;
-      line-height: 1.4;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      font-size: clamp(0.88rem, 3.5vw, 0.98rem);
-    }
-
-    label:hover, .btn:hover, label:active, .btn:active {
-      background-color: #c5a880;
-      color: #161616;
-      box-shadow: 0 0 15px rgba(197, 168, 128, 0.4);
-    }
-
-    ul {
-      list-style-type: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .title {
-      color: #e0c39c;
-      font-weight: bold;
-      font-size: clamp(1.1rem, 4.5vw, 1.3rem);
-      margin-bottom: 14px;
-      letter-spacing: 0.5px;
-    }
-
-    .greeting {
-      margin-top: 14px;
-      font-size: clamp(0.84rem, 3.4vw, 0.95rem);
-      color: #d4af37;
-      line-height: 1.45;
-      font-style: italic;
-      border-top: 1px solid rgba(197, 168, 128, 0.3);
-      padding-top: 12px;
-      font-family: 'Georgia', serif;
-    }
-
-    .greeting-author {
-      display: block;
-      margin-top: 6px;
-      font-size: 0.78rem;
-      font-style: normal;
-      color: #c5a880;
-      letter-spacing: 0.5px;
-    }
-
-    .text-loading {
-      font-size: clamp(1.2rem, 5vw, 1.6rem);
-      color: #c5a880;
-      animation: pulse 1.2s infinite alternate;
-    }
-
-    .error-msg {
-      color: #ff6b6b;
-      font-size: 0.8rem;
-      margin-top: 8px;
     }
 
     /* BOTÓN FLOTANTE DE AUDIO (PLAY / PAUSE) */
@@ -278,7 +190,7 @@
     .moon-img {
       width: clamp(170px, 20vw, 180px);
       height: auto;
-      filter: drop-shadow(0 0 25px rgba(255, 255, 230, 0.65)) 
+      filter: drop-shadow(0 0 25px rgba(255, 255, 230, 0.65))
               drop-shadow(0 0 60px rgba(180, 210, 255, 0.3));
       animation: moonGlow 4s ease-in-out infinite alternate;
     }
@@ -469,11 +381,6 @@
       }
     }
 
-    @keyframes pulse {
-      from { opacity: 0.5; }
-      to { opacity: 1; }
-    }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1); }
@@ -543,32 +450,7 @@
 <body>
 
   <!-- Botón flotante Play / Pause -->
-  <button id="audio-control-btn" title="Reproducir / Pausar Música">⏸</button>
-
-  <!-- Menú inicial -->
-  <div id="overlay">
-    <ul>
-      <li>
-        <img src="https://i.postimg.cc/W3Mn21Dj/Bola-navidena-con-Nacimiento-iluminado-CHICA.png" alt="Adorno Navideño Club Legislativo" class="center-img">
-      </li>
-      <li class="title">🎄 Luces Navideñas Musicales</li>
-      <li>
-        <button class="btn" id="btnPlayDefault" type="button">
-          ▶ Reproducir Canción Navideña
-        </button>
-      </li>
-      <li style="margin: 8px 0; color: #a07676; font-size: 0.82rem; font-weight: bold;">O CARGA TU PROPIO AUDIO</li>
-      <li>
-        <input type="file" id="upload" accept="audio/*" hidden />
-        <label for="upload">📂 Subir archivo MP3 / WAV</label>
-      </li>
-    </ul>
-    <div id="status-msg" class="error-msg"></div>
-    <div class="greeting">
-      <span id="overlay-random-phrase"></span> 🥂✨
-      <span class="greeting-author">— Carlos Molina y Flia.</span>
-    </div>
-  </div>
+  <button id="audio-control-btn" title="Reproducir / Pausar Música">▶</button>
 
   <!-- Estrella de Belén brillando en el cielo -->
   <div id="star-of-bethlehem">
@@ -588,9 +470,9 @@
   <!-- Trineo de Papá Noel con cola de cometa cruzando por delante de la luna -->
   <div id="sleigh-container">
     <div class="comet-tail"></div>
-    <img 
-      src="https://i.postimg.cc/MKzkvxcN/papa-noel-trineo-3.png" 
-      alt="Trineo de Papá Noel" 
+    <img
+      src="https://i.postimg.cc/MKzkvxcN/papa-noel-trineo-3.png"
+      alt="Trineo de Papá Noel"
       class="sleigh-img"
     >
   </div>
@@ -598,9 +480,9 @@
   <!-- Esfera navideña con texto girando alrededor -->
   <div id="hud-festive">
     <div class="orbit-wrapper">
-      <img 
-        src="https://i.postimg.cc/W3Mn21Dj/Bola-navidena-con-Nacimiento-iluminado-CHICA.png" 
-        alt="Adorno Navideño Club Legislativo" 
+      <img
+        src="https://i.postimg.cc/W3Mn21Dj/Bola-navidena-con-Nacimiento-iluminado-CHICA.png"
+        alt="Adorno Navideño Club Legislativo"
         class="hud-ornament"
       >
       <svg class="orbit-svg" viewBox="0 0 300 300">
@@ -652,7 +534,6 @@
 
     /* Seleccionar una frase al azar al iniciar */
     const fraseElegida = frasesFinDeAno[Math.floor(Math.random() * frasesFinDeAno.length)];
-    document.getElementById("overlay-random-phrase").textContent = `"${fraseElegida}"`;
     document.getElementById("bottom-random-phrase").textContent = `"${fraseElegida}"`;
 
     const { PI, sin, cos } = Math;
@@ -675,6 +556,10 @@
     let scene, camera, renderer, analyser, composer;
     let step = 0;
     let starInterval = null;
+    let audioBufferReady = false;
+    let autoplayBlocked = false;
+    let pendingUserPlay = false;
+    let userPausedManually = false;
 
     const uniforms = {
       time: { type: "f", value: 0.0 },
@@ -690,20 +575,62 @@
 
     const fftSize = 2048;
     const totalPoints = 4000;
+    const fallbackAudioData = new Uint8Array(fftSize / 2);
 
     const listener = new THREE.AudioListener();
     const audio = new THREE.Audio(listener);
 
-    /* Control de reproducción del botón flotante */
     const audioControlBtn = document.getElementById("audio-control-btn");
+
+    function syncAudioButtonState() {
+      audioControlBtn.textContent = audio.isPlaying ? "⏸" : "▶";
+    }
+
+    function resumeAudioContext() {
+      if (listener.context && listener.context.state === "suspended") {
+        return listener.context.resume();
+      }
+      return Promise.resolve();
+    }
+
+    function startAudioLikeButton() {
+      if (!audioBufferReady) {
+        pendingUserPlay = true;
+        return Promise.resolve(false);
+      }
+
+      return resumeAudioContext()
+        .then(() => {
+          if (!audio.isPlaying) {
+            audio.play();
+          }
+          autoplayBlocked = false;
+          pendingUserPlay = false;
+          userPausedManually = false;
+          syncAudioButtonState();
+          return true;
+        })
+        .catch(() => {
+          autoplayBlocked = true;
+          syncAudioButtonState();
+          return false;
+        });
+    }
+
+    /* Control de reproducción del botón flotante */
     audioControlBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!audioBufferReady) {
+        pendingUserPlay = true;
+        return;
+      }
+
       if (audio.isPlaying) {
         audio.pause();
-        audioControlBtn.textContent = "▶";
+        userPausedManually = true;
+        syncAudioButtonState();
       } else {
-        audio.play();
-        audioControlBtn.textContent = "⏸";
+        startAudioLikeButton();
       }
     });
 
@@ -764,12 +691,13 @@
       createSnowflakeTexture(1)
     ];
 
-    document.getElementById("upload").addEventListener("change", uploadAudio, false);
-    document.getElementById("btnPlayDefault").addEventListener("click", loadDefaultAudio);
-
-    /* --- EFECTO DE ESTRELLITAS AL TOCAR LA PANTALLA --- */
+    /* --- EFECTO DE ESTRELLITAS + ARRANQUE DE AUDIO IGUAL AL BOTÓN --- */
     window.addEventListener("pointerdown", (e) => {
-      if (e.target.closest('#overlay') || e.target.closest('#audio-control-btn')) return;
+      if (e.target.closest('#audio-control-btn')) return;
+
+      if (!audio.isPlaying && !userPausedManually) {
+        startAudioLikeButton();
+      }
 
       const symbols = ["✦", "✧", "⋆", "✨", "★"];
       const count = 7;
@@ -781,7 +709,7 @@
 
         const posX = e.clientX + rand(-15, 15);
         const posY = e.clientY + rand(-15, 15);
-        
+
         star.style.left = `${posX}px`;
         star.style.top = `${posY}px`;
         star.style.fontSize = `${rand(10, 20)}px`;
@@ -795,12 +723,6 @@
         setTimeout(() => star.remove(), 1200);
       }
     });
-
-    function resumeAudioContext() {
-      if (listener.context && listener.context.state === "suspended") {
-        listener.context.resume();
-      }
-    }
 
     function updateCameraForScreen(cam) {
       const aspect = window.innerWidth / window.innerHeight;
@@ -841,10 +763,7 @@
       }, 90);
     }
 
-    function init() {
-      const overlay = document.getElementById("overlay");
-      if (overlay) overlay.remove();
-
+    function initScene() {
       document.getElementById("hud-festive").classList.add("active");
       document.getElementById("bottom-greeting").classList.add("active");
       document.getElementById("star-of-bethlehem").classList.add("active");
@@ -872,7 +791,7 @@
         : THREE.LuminanceFormat;
 
       uniforms.tAudioData = {
-        value: new THREE.DataTexture(analyser.data, fftSize / 2, 1, format),
+        value: new THREE.DataTexture(fallbackAudioData, fftSize / 2, 1, format),
       };
 
       addPlane(scene, uniforms, 3000);
@@ -904,8 +823,16 @@
     }
 
     function animate(time) {
-      analyser.getFrequencyData();
+      if (analyser && audio.isPlaying) {
+        analyser.getFrequencyData();
+        uniforms.tAudioData.value.image.data = analyser.data;
+      } else {
+        const pulseVal = Math.floor(140 + 45 * Math.sin(time * 0.004));
+        fallbackAudioData.fill(pulseVal);
+        uniforms.tAudioData.value.image.data = fallbackAudioData;
+      }
       uniforms.tAudioData.value.needsUpdate = true;
+
       step = (step + 1) % 1000;
       uniforms.time.value = time;
       uniforms.step.value = step;
@@ -913,12 +840,10 @@
       requestAnimationFrame(animate);
     }
 
-    function loadDefaultAudio() {
-      resumeAudioContext();
-      const overlay = document.getElementById("overlay");
-      overlay.innerHTML = '<div class="text-loading">Cargando música... 🎄✨</div>';
+    function startExperience() {
+      initScene();
 
-      const audioUrl = "https://raw.githack.com/intelliwebs/mp3/main/Bobby%20Helms%20-%20Jingle%20Bell%20Rock%20(Lyrics).mp3";
+      const audioUrl = "https://raw.githack.com/intelliwebs/mp3/main/MARIACAREYCORTO.mp3";
       const loader = new THREE.AudioLoader();
       loader.setCrossOrigin("anonymous");
 
@@ -927,39 +852,24 @@
         function (buffer) {
           audio.setBuffer(buffer);
           audio.setLoop(true);
-          audio.play();
           analyser = new THREE.AudioAnalyser(audio, fftSize);
-          init();
+          audioBufferReady = true;
+
+          if (pendingUserPlay || !userPausedManually) {
+            startAudioLikeButton();
+          } else {
+            syncAudioButtonState();
+          }
         },
         undefined,
         function (err) {
           console.error("Error cargando audio:", err);
-          location.reload();
+          syncAudioButtonState();
         }
       );
     }
 
-    function uploadAudio(event) {
-      const files = event.target.files;
-      if (!files || !files[0]) return;
-
-      resumeAudioContext();
-      document.getElementById("overlay").innerHTML =
-        '<div class="text-loading">Procesando audio... ✨</div>';
-
-      const reader = new FileReader();
-      reader.onload = function (file) {
-        const arrayBuffer = file.target.result;
-        listener.context.decodeAudioData(arrayBuffer, function (audioBuffer) {
-          audio.setBuffer(audioBuffer);
-          audio.setLoop(true);
-          audio.play();
-          analyser = new THREE.AudioAnalyser(audio, fftSize);
-          init();
-        });
-      };
-      reader.readAsArrayBuffer(files[0]);
-    }
+    window.addEventListener("DOMContentLoaded", startExperience);
 
     function addTree(scene, uniforms, totalPoints, treePosition) {
       const vertexShader = `
